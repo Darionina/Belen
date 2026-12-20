@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Meses Contigo — Belén &amp; Wolfgang</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="heartsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navegación -->
+  <header class="navbar" id="navbar">
+    <a href="#inicio" class="nav-brand">20 · 07 · 26</a>
+    <nav class="nav-links" aria-label="Secciones principales">
+      <a href="#galeria">Galería</a>
+      <a href="#carta">Carta</a>
+      <a href="#razones">Razones</a>
+      <a href="#musica">Música</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="hero">
+      <div class="hero-content reveal">
+        <span class="eyebrow">Edición Especial · Desde el 20 de julio de 2026</span>
+        <h1>Cinco meses eligiendo <em>tu sonrisa</em>, mi osita</h1>
+        <p class="hero-subtitle">
+          Un pequeño rincón hecho a mano para guardar nuestro tiempo juntos, las fotos
+          que me alegran el día, una carta con todo lo que siento y nuestra playlist.
+        </p>
+
+        <!-- Contador en tiempo real -->
+        <div class="counter-card">
+          <div class="counter-header">
+            <span class="counter-label">Tiempo caminando juntos</span>
+            <button type="button" class="btn-link" id="btnEditDate">Ajustar fecha</button>
+          </div>
+
+          <div class="counter-grid" aria-live="polite">
+            <div class="counter-unit">
+              <span class="counter-num" id="cMonths">00</span>
+              <span class="counter-name">Meses</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-num" id="cDays">00</span>
+              <span class="counter-name">Días</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-num" id="cHours">00</span>
+              <span class="counter-name">Horas</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-num" id="cMinutes">00</span>
+              <span class="counter-name">Minutos</span>
+            </div>
+            <div class="counter-unit accent">
+              <span class="counter-num" id="cSeconds">00</span>
+              <span class="counter-name">Segundos</span>
+            </div>
+          </div>
+
+          <p class="counter-meta" id="totalSummary"></p>
+          <p class="counter-milestone" id="nextMilestone"></p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#carta" class="btn-primary">Abrir tu carta</a>
+          <a href="#musica" class="btn-secondary">Escuchar nuestra playlist</a>
+        </div>
+      </div>
+
+      <!-- Marcos editoriales superpuestos (.jpeg) -->
+      <div class="hero-visual reveal">
+        <div class="hero-frame frame-main">
+          <img
+            id="heroPhoto2"
+            src="img/foto-2.jpeg"
+            alt="Belén"
+            data-fallback="Foto 2"
+          />
+        </div>
+        <div class="hero-frame frame-secondary">
+          <img
+            id="heroPhoto1"
+            src="img/foto-1.jpeg"
+            alt="Corazón con las manos"
+            data-fallback="Foto 1"
+          />
+        </div>
+        <span class="hero-stamp">B &amp; W<br /><small>5M</small></span>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA POLAROID ================= -->
+    <section id="galeria" class="section section-alt">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Colección privada</span>
+        <h2>Ocho recuerdos </h2>
+        <p>
+      
+      </div>
+
+      <div class="gallery-toolbar reveal">
+        <button type="button" class="btn-primary" id="btnUploadPhotos">
+          Cargar / reemplazar mis fotos
+        </button>
+        <button type="button" class="btn-secondary" id="btnResetGallery">
+          Restablecer rotaciones
+        </button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <!-- ================= SOBRE SELLADO + CARTA COMPLETA ================= -->
+    <section id="carta" class="section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">De mi corazón para ti</span>
+        <h2>Una carta para ti</h2>
+        <p id="envelopeHint">Haz clic en el sello dorado para romper el lacre y leerla completa.</p>
+      </div>
+
+      <!-- Sobre 100% cerrado y sólido -->
+      <div class="envelope-stage reveal" id="envelopeStage">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre de la carta">
+          <div class="envelope-back"></div>
+
+          <!-- Papel interior invisible cuando está cerrado -->
+          <div class="envelope-peek" aria-hidden="true">
+            <span class="peek-line short"></span>
+            <span class="peek-line"></span>
+            <span class="peek-line"></span>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <button
+            type="button"
+            class="wax-seal"
+            id="btnOpenEnvelope"
+            aria-label="Abrir la carta"
+          >
+            <span>B&amp;W</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hoja de pergamino con la carta larga -->
+      <div class="full-letter-wrapper" id="fullLetterWrap" aria-hidden="true">
+        <article class="parchment-letter">
+          <div class="letter-topbar">
+            <span class="letter-meta">Lima · 20 de diciembre de 2026</span>
+            <button type="button" class="btn-link" id="btnCloseLetterTop">
+              Guardar en el sobre ✕
+            </button>
+          </div>
+
+          <header class="letter-header">
+            <span class="letter-eyebrow">Cinco meses juntos</span>
+            <h3>Para mi osita, Belén:</h3>
+          </header>
+
+          <div class="letter-body">
+            <p class="drop-cap">
+              Si alguien me hubiera pedido hace unos meses que me sentara a escribir todo lo
+              que íbamos a vivir en apenas cinco meses, probablemente me habría quedado corto
+              de palabras. Hoy, mientras miro el contador avanzar segundo a segundo desde
+              aquel <strong>20 de julio de 2026</strong>, me doy cuenta de que no estoy
+              celebrando simplemente una fecha marcada en el calendario, sino la suerte enorme
+              de haberte encontrado y la decisión tan bonita que tomamos de caminar juntos.
+            </p>
+
+            <p>
+              Desde ese 20 de julio, algo en mis días cambió para bien. No fue un cambio
+              ruidoso ni exagerado, fue algo mucho más bonito y real: de pronto, tenerte en
+              mi vida hizo que los días normales tuvieran un motivo extra para sonreír.
+              Despertarme pensando en cómo amaneciste, esperar tus mensajes entre clases o
+              en medio de mis pendientes, y quedarme hablando contigo hasta que el sueño nos
+              ganara se volvió sin darme cuenta en mi rutina favorita. Todo contigo se sintió
+              desde el inicio sincero, cálido y profundamente especial.
+            </p>
+
+            <p class="letter-subhead">Nuestros apodos, las risas y todo lo bonito que nació</p>
+
+            <p>
+              Me encanta recordar cómo, conforme pasaron los días de nuestro primer mes,
+              empezamos a construir nuestro propio mundo. Nacieron los apodos, las bromas
+              que solo nosotros entendemos, los stickers en el momento exacto y esa forma
+              tuya de responder que me desarma en segundos. En agosto sentí de verdad lo que
+              era querer a alguien con todo el pecho; a mis veinte años entendí que el amor
+              no se mide por cuánto tiempo llevas conociendo a una persona, sino por la paz,
+              las ganas y la ilusión que te despierta cuando está cerca.
+            </p>
+
+            <p>
+              Guardo cada foto tuya como si fuera un pequeño tesoro. Me encanta cómo te ves
+              en las fotos arregladas y también en las más espontáneas, cuando simplemente
+              estás siendo tú. Tienes una mirada que dice muchísimo sin necesidad de palabras,
+              una risa capaz de arreglarme el ánimo después del día más agotador y una chispa
+              única que se nota incluso en tus fotos de chiquita. Hay días en los que solo
+              abrir la conversación contigo y ver un <em>“hola”</em> o una foto tuya ya me
+              cambia por completo la energía.
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">✦</div>
+
+            <p class="letter-subhead">Lo que aprendimos cuando llegaron las pruebas</p>
+
+            <p>
+              También quiero ser completamente honesto contigo, mi vida, porque nuestra
+              historia vale demasiado como para pintarla como si fuera perfecta de mentira.
+              Lo más valioso que tenemos no es que nunca haya habido nubes grises, sino que
+              siempre supimos volver a buscarnos. En septiembre llegaron días llenos de
+              ternura —como cuando quise darte ese detalle de las flores amarillas para que
+              supieras cuánto te pienso— y también llegaron días complicados, con dudas,
+              inseguridades y malos entendidos por cosas en redes que nos hicieron sentir mal
+              a los dos.
+            </p>
+
+            <p>
+              Sin embargo, hasta en esos momentos me enamoré un poquito más de la forma en
+              que intentamos salir adelante. En vez de dar la espalda, nos tocó abrir el
+              corazón y escribirnos cartas largas, intentando explicarnos con verdad lo que
+              sentíamos y lo que nos daba miedo. Ahí comprendí que quererte no es solo reír
+              en los días fáciles, sino sostener tu mano con más firmeza cuando algo nos
+              inquieta y demostrar con hechos que mi intención contigo siempre ha sido seria,
+              limpia y de verdad.
+            </p>
+
+            <p>
+              Más adelante, en octubre, volvieron a ponerse a prueba nuestra paciencia y
+              nuestra confianza. Hubo discusiones que pesaron, miedos que nacieron alrededor
+              de mis transmisiones y momentos en los que sentí que ambos estábamos aprendiendo
+              a manejarnos mejor el uno con el otro. Si algo me dejó cada una de esas
+              conversaciones fue una lección que todavía llevo conmigo: contigo nunca quiero
+              ganar una pelea, contigo quiero cuidar el vínculo. Me hiciste mirarme hacia
+              adentro, aceptar cuando me equivoco, pedir perdón desde el orgullo cero y
+              trabajar en serio en mi carácter para darte la tranquilidad que te mereces.
+            </p>
+
+            <p>
+              Gracias por no soltarme cuando estábamos aprendiendo a entendernos. Gracias por
+              escuchar mis disculpas, por leer mis palabras incluso cuando costaba encontrar
+              las frases correctas, y por darme la oportunidad de demostrarte día tras día que
+              me importas de verdad. Haber superado todo eso juntos me confirmó que no eres
+              alguien pasajera en mi vida: eres la persona con la que quiero crecer, mejorar
+              y construir algo grande a largo plazo.
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">✦</div>
+
+            <p class="letter-subhead">Cinco meses y todo lo que me falta vivir contigo</p>
+
+            <p>
+              Así llegamos a noviembre y ahora a este <strong>20 de diciembre</strong>.
+              Miro hacia atrás y veo cinco meses llenos de aprendizaje, de cariño bonito, de
+              risas a mitad de la noche, de palabras sinceras y de un amor que se fue
+              haciendo más fuerte con cada prueba superada. Aun en semanas en las que el
+              tiempo no alcanza, en las que el cansancio pesa y los pendientes se acumulan,
+              hablar contigo sigue siendo mi lugar favorito del día. Contigo descanso,
+              contigo respiro tranquilo, contigo puedo ser completamente yo sin tener que
+              fingir absolutamente nada.
+            </p>
+
+            <p>
+              Quiero que sepas algo que tal vez no te digo suficientes veces con toda la
+              claridad que merece: <strong>me encantas tal como eres</strong>. Amo tu ternura,
+              amo tu carácter, amo cómo te preocupas por lo que sientes, amo tus detalles
+              pequeños y amo la forma en que me haces sentir querido. No te cambio por nada
+              y no doy ni un solo día a tu lado por sentado.
+            </p>
+
+            <p>
+              Si pudiera pedir un deseo para los meses que vienen, sería seguir cuidándonos
+              con la misma sinceridad con la que hoy te escribo. Seguir aprendiendo a
+              escucharnos mejor, hablar las cosas con calma antes de que duelan, proteger tu
+              confianza como lo más sagrado que tengo y llenar los próximos capítulos de
+              recuerdos nuevos, fotos nuevas, salidas, risas y canciones compartidas. Quiero
+              seguir celebrando contigo no solo los cinco meses, sino los seis, el año y
+              todo el camino que la vida nos permita compartir.
+            </p>
+
+            <p>
+              Feliz cinco meses, mi osita hermosa. Gracias por existir, por regalarme estos
+              meses tan inolvidables, por ser mi calma en medio de todo y por elegirme cada
+              día desde aquel 20 de julio. Te quiero muchísimo, Belén.
+            </p>
+          </div>
+
+          <div class="letter-sign-block">
+            <p class="letter-closing">Siempre tuyo, hoy y en todo lo que viene,</p>
+            <p class="letter-signature">Wolfgang</p>
+            <p class="letter-pd">
+           
+            </p>
+          </div>
+
+          <div class="letter-footer-actions">
+            <button type="button" class="btn-secondary" id="btnCloseLetterBottom">
+              Doblar y guardar en el sobre
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FLIP CARDS ================= -->
+    <section id="razones" class="section section-alt">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Pequeñas grandes cosas</span>
+        <h2>Seis razones por las que te elijo</h2>
+        <p>Pasa el cursor o toca cada tarjeta para leer lo que hay detrás.</p>
+      </div>
+
+      <div class="flip-grid reveal">
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="flip-num">01</span>
+              <h3>Tu forma de mirar</h3>
+            </div>
+            <div class="flip-back">
+              <p>Tienes unos ojos que dicen todo antes de que hables y me desarman en segundos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="flip-num">02</span>
+              <h3>Tu risa contagiosa</h3>
+            </div>
+            <div class="flip-back">
+              <p>No importa cuán pesado haya estado el día: escucharte reír me devuelve la energía.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="flip-num">03</span>
+              <h3>Tu esencia genuina</h3>
+            </div>
+            <div class="flip-back">
+              <p>Me encanta que seas auténtica, espontánea y con esa chispa desde chiquita.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="flip-num">04</span>
+              <h3>Nuestra confianza</h3>
+            </div>
+            <div class="flip-back">
+              <p>Contigo puedo ser yo mismo sin filtros, con mis bromas malas y todo incluido.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="flip-num">05</span>
+              <h3>Los detalles simples</h3>
+            </div>
+            <div class="flip-back">
+              <p>Un mensaje de buenos días o una foto random tuya valen más que mil planes grandes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="flip-num">06</span>
+              <h3>Elegirnos cada día</h3>
+            </div>
+            <div class="flip-back">
+              <p>Cinco meses me confirmaron que mi parte favorita de cualquier día es compartirlo contigo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPRODUCTOR + PLAYLIST SPOTIFY ================= -->
+    <section id="musica" class="section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Banda sonora</span>
+        <h2>Nuestra playlist en Spotify</h2>
+        <p>Dale play a nuestra lista directamente aquí mientras recorres los recuerdos.</p>
+      </div>
+
+      <div class="turntable-card reveal">
+        <div class="turntable-side">
+          <div class="turntable-visual" id="turntable">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <img
+                  id="vinylLabelImg"
+                  src="img/foto-2.jpeg"
+                  alt="Carátula en vinilo"
+                  data-fallback="B&W"
+                />
+                <span class="vinyl-hole"></span>
+              </div>
+            </div>
+            <div class="tonearm" id="tonearm" aria-hidden="true">
+              <span class="tonearm-base"></span>
+              <span class="tonearm-rod"></span>
+              <span class="tonearm-head"></span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-secondary btn-spin" id="btnToggleSpin">
+            Girar vinilo
+          </button>
+        </div>
+
+        <div class="spotify-panel">
+          <span class="track-badge">Spotify Playlist</span>
+          <h3 class="track-title">5 Meses Contigo</h3>
+          <p class="track-artist">Belén &amp; Wolfgang · Nuestra selección</p>
+
+          <iframe
+            class="spotify-embed"
+            src="https://open.spotify.com/embed/playlist/5behjSyOIDejLmQEf74rmL?utm_source=generator&theme=0"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Playlist en Spotify"
+          ></iframe>
+
+          <p class="spotify-note">
+            Tip: pon la playlist como <strong>Pública</strong> en Spotify para que cargue todas las canciones sin pedir acceso.
+          </p>
+
+          <div class="spotify-actions">
+            <a
+              class="btn-primary"
+              href="https://open.spotify.com/playlist/5behjSyOIDejLmQEf74rmL"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir en Spotify ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p class="footer-script">Por muchos meses más juntos, mi osita</p>
+    <p class="footer-sub">20 de julio de 2026 — ∞</p>
+    <button type="button" class="btn-primary" id="btnCelebrate">
+      Celebrar estos 5 meses
+    </button>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="modal" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de foto">
+    <div class="modal-backdrop" id="lbBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close" id="lbClose" aria-label="Cerrar">×</button>
+      <div class="lightbox-media">
+        <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+        <img id="lbImg" src="" alt="" />
+        <button type="button" class="lb-nav next" id="lbNext" aria-label="Siguiente foto">›</button>
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <p class="lb-caption" id="lbCaption"></p>
+          <span class="lb-counter" id="lbCounter"></span>
+        </div>
+        <div class="lb-actions">
+          <button type="button" class="btn-rotate" id="lbRotateLeft" title="Girar izquierda">↺ 90°</button>
+          <button type="button" class="btn-rotate" id="lbRotateRight" title="Girar derecha">↻ 90°</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL FECHA ================= -->
+  <div class="modal" id="dateModal" aria-hidden="true" role="dialog" aria-label="Ajustar fecha de inicio">
+    <div class="modal-backdrop" id="dateBackdrop"></div>
+    <div class="date-dialog">
+      <button type="button" class="modal-close" id="closeDateModal" aria-label="Cerrar">×</button>
+      <h3>Ajustar fecha de inicio</h3>
+      <p>Por defecto está configurada en el <strong>20 de julio de 2026 (00:00)</strong>, hora de Perú.</p>
+      <label class="date-label" for="startDateInput">Fecha y hora</label>
+      <input type="datetime-local" id="startDateInput" />
+      <div class="date-actions">
+        <button type="button" class="btn-primary" id="saveDateBtn">Guardar</button>
+        <button type="button" class="btn-secondary" id="resetDateBtn">Usar 20 jul 2026</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
