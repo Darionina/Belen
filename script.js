@@ -102,7 +102,6 @@ const cHours = document.getElementById('cHours');
 const cMinutes = document.getElementById('cMinutes');
 const cSeconds = document.getElementById('cSeconds');
 const totalSummary = document.getElementById('totalSummary');
-const nextMilestone = document.getElementById('nextMilestone');
 
 function getStartDate() {
   const saved = localStorage.getItem(STORAGE_DATE_KEY);
@@ -131,7 +130,6 @@ function updateCounter() {
     cMinutes.textContent = '00';
     cSeconds.textContent = '00';
     totalSummary.textContent = 'Nuestra historia está por comenzar.';
-    nextMilestone.textContent = '';
     return;
   }
 
@@ -161,16 +159,6 @@ function updateCounter() {
   const totalDays = Math.floor(totalMs / 86400000);
   const totalHours = Math.floor(totalMs / 3600000);
   totalSummary.textContent = `Total acumulado: ${totalDays.toLocaleString('es-PE')} días · ${totalHours.toLocaleString('es-PE')} horas juntos`;
-
-  const nextMonthNum = months + 1;
-  const nextDate = addMonthsClamped(start, nextMonthNum);
-  const leftMs = Math.max(0, nextDate.getTime() - now.getTime());
-  const lDays = Math.floor(leftMs / 86400000);
-  const lHours = Math.floor((leftMs % 86400000) / 3600000);
-  const lMins = Math.floor((leftMs % 3600000) / 60000);
-  const lSecs = Math.floor((leftMs % 60000) / 1000);
-
-  nextMilestone.textContent = `Faltan ${lDays}d ${pad2(lHours)}h ${pad2(lMins)}m ${pad2(lSecs)}s para cumplir ${nextMonthNum} ${nextMonthNum === 1 ? 'mes' : 'meses'}`;
 }
 
 updateCounter();

@@ -333,18 +333,11 @@ button {
   color: rgba(255, 255, 255, 0.82);
 }
 
-.counter-meta,
-.counter-milestone {
+.counter-meta {
   margin: 12px 0 0;
   font-size: 0.84rem;
   color: var(--muted);
   text-align: center;
-}
-
-.counter-milestone {
-  margin-top: 4px;
-  color: var(--wine);
-  font-weight: 500;
 }
 
 .hero-actions {
@@ -809,15 +802,7 @@ button {
   font-size: clamp(2.6rem, 5vw, 3.4rem);
   color: var(--wine);
   line-height: 1.1;
-  margin: 0 0 16px;
-}
-
-.letter-pd {
-  font-size: 0.9rem;
-  color: var(--muted);
-  font-style: italic;
   margin: 0;
-  line-height: 1.6;
 }
 
 .letter-footer-actions {
