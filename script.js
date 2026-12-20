@@ -3,7 +3,6 @@
    ========================================================= */
 const DEFAULT_START_ISO = '2026-07-20T00:00:00-05:00'; // 20 jul 2026, hora Perú
 const STORAGE_DATE_KEY = 'aniv5m_start_date_v2';
-const STORAGE_ROT_KEY = 'aniv5m_photo_rotations_v1';
 
 // Rutas con extensión .jpeg (foto-1.jpeg sin espacio)
 const GALLERY_DATA = [
@@ -18,7 +17,6 @@ const GALLERY_DATA = [
 ];
 
 let photos = GALLERY_DATA.map((item) => ({ ...item }));
-let rotations = loadRotations();
 let currentLbIndex = 0;
 
 /* =========================================================
@@ -45,24 +43,6 @@ function applyImageFallback(imgEl, label) {
     imgEl.onerror = null;
     imgEl.src = createPlaceholderDataUri(label);
   };
-}
-
-function loadRotations() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_ROT_KEY));
-    if (Array.isArray(parsed) && parsed.length === GALLERY_DATA.length) return parsed;
-  } catch {
-    // ignorar error de almacenamiento
-  }
-  return new Array(GALLERY_DATA.length).fill(0);
-}
-
-function saveRotations() {
-  try {
-    localStorage.setItem(STORAGE_ROT_KEY, JSON.stringify(rotations));
-  } catch {
-    // ignorar si está bloqueado
-  }
 }
 
 /* =========================================================
@@ -208,7 +188,7 @@ applyImageFallback(document.getElementById('heroPhoto2'), 'Foto 2');
 applyImageFallback(document.getElementById('vinylLabelImg'), 'B&W');
 
 /* =========================================================
-   GALERÍA POLAROID + ROTACIÓN + CARGA + LIGHTBOX
+   GALERÍA POLAROID + CARGA + LIGHTBOX
    ========================================================= */
 const polaroidGrid = document.getElementById('polaroidGrid');
 const fileInput = document.getElementById('fileInput');
@@ -221,49 +201,24 @@ function renderGallery() {
   polaroidGrid.innerHTML = '';
 
   photos.forEach((photo, idx) => {
-    const angle = rotations[idx] || 0;
     const card = document.createElement('figure');
     card.className = 'polaroid';
     card.style.setProperty('--tilt', `${photo.tilt}deg`);
 
     card.innerHTML = `
       <div class="polaroid-photo">
-        <img src="${photo.src}" alt="${photo.caption}" style="transform: rotate(${angle}deg);" />
+        <img src="${photo.src}" alt="${photo.caption}" />
       </div>
       <figcaption class="polaroid-caption">${photo.caption}</figcaption>
       <div class="polaroid-footer">
         <span class="polaroid-tag">${photo.tag}</span>
-        <div class="rotate-group">
-          <button type="button" class="btn-rotate" data-action="rot-l" title="Girar izquierda">↺</button>
-          <button type="button" class="btn-rotate" data-action="rot-r" title="Girar derecha">↻</button>
-        </div>
       </div>
     `;
 
     applyImageFallback(card.querySelector('img'), `Foto ${idx + 1}`);
-
-    card.querySelector('[data-action="rot-l"]').addEventListener('click', (e) => {
-      e.stopPropagation();
-      rotatePhoto(idx, -90);
-    });
-
-    card.querySelector('[data-action="rot-r"]').addEventListener('click', (e) => {
-      e.stopPropagation();
-      rotatePhoto(idx, 90);
-    });
-
     card.addEventListener('click', () => openLightbox(idx));
     polaroidGrid.appendChild(card);
   });
-}
-
-function rotatePhoto(idx, delta) {
-  rotations[idx] = ((rotations[idx] || 0) + delta + 360) % 360;
-  saveRotations();
-  renderGallery();
-  if (lightbox.classList.contains('is-open') && currentLbIndex === idx) {
-    updateLightboxView();
-  }
 }
 
 document.getElementById('btnUploadPhotos').addEventListener('click', () => fileInput.click());
@@ -284,12 +239,6 @@ fileInput.addEventListener('change', (e) => {
   renderGallery();
 });
 
-document.getElementById('btnResetGallery').addEventListener('click', () => {
-  rotations = new Array(GALLERY_DATA.length).fill(0);
-  saveRotations();
-  renderGallery();
-});
-
 function openLightbox(idx) {
   currentLbIndex = idx;
   updateLightboxView();
@@ -301,7 +250,6 @@ function updateLightboxView() {
   const item = photos[currentLbIndex];
   lbImg.src = item.src;
   lbImg.alt = item.caption;
-  lbImg.style.transform = `rotate(${rotations[currentLbIndex] || 0}deg)`;
   lbCaption.textContent = item.caption;
   lbCounter.textContent = `${currentLbIndex + 1} / ${photos.length}`;
 }
@@ -320,8 +268,6 @@ document.getElementById('lbClose').addEventListener('click', closeLightbox);
 document.getElementById('lbBackdrop').addEventListener('click', closeLightbox);
 document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
 document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
-document.getElementById('lbRotateLeft').addEventListener('click', () => rotatePhoto(currentLbIndex, -90));
-document.getElementById('lbRotateRight').addEventListener('click', () => rotatePhoto(currentLbIndex, 90));
 
 document.addEventListener('keydown', (e) => {
   if (!lightbox.classList.contains('is-open')) return;

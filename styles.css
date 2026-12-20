@@ -485,26 +485,6 @@ button {
   color: var(--muted);
 }
 
-.rotate-group {
-  display: flex;
-  gap: 6px;
-}
-
-.btn-rotate {
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px 8px;
-  font-size: 0.78rem;
-  color: var(--wine);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.btn-rotate:hover {
-  background: var(--wine);
-  color: #fff;
-}
-
 /* ================= SOBRE SELLADO + CARTA LARGA ================= */
 .envelope-stage {
   display: flex;
@@ -1260,11 +1240,6 @@ button {
 .lb-counter {
   font-size: 0.8rem;
   color: var(--muted);
-}
-
-.lb-actions {
-  display: flex;
-  gap: 8px;
 }
 
 /* ================= SCROLL REVEAL ================= */
